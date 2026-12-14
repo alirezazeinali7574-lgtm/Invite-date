@@ -1,0 +1,1851 @@
+```html
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>دعوت به قرار 💌</title>
+
+    <!-- Vazirmatn Persian Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Vazirmatn', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 46%, #fef3c7 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Floating Background Hearts */
+        .bg-hearts {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .floating-heart {
+            position: absolute;
+            bottom: -40px;
+            opacity: 0;
+            animation: floatUp linear infinite;
+            user-select: none;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg) scale(0.8); opacity: 0; }
+            15% { opacity: 0.42; }
+            85% { opacity: 0.28; }
+            100% { transform: translateY(-110vh) rotate(24deg) scale(1.2); opacity: 0; }
+        }
+
+        /* Romantic Glassmorphism Card */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1.5px solid rgba(255, 255, 255, 0.96);
+            box-shadow: 0 24px 55px -16px rgba(244, 63, 94, 0.22), 0 0 0 1px rgba(255, 228, 230, 0.75);
+        }
+
+        /* Smooth Screen Transitions */
+        .screen {
+            display: none;
+            opacity: 0;
+            transform: translateY(14px) scale(0.98);
+        }
+
+        .screen.active {
+            display: block;
+            animation: screenIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes screenIn {
+            from { opacity: 0; transform: translateY(16px) scale(0.97); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* Micro-animations */
+        @keyframes bounceSoft {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-7px) scale(1.06); }
+        }
+        .animate-bounce-soft {
+            animation: bounceSoft 2.1s ease-in-out infinite;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.78); opacity: 0; }
+            70% { transform: scale(1.05); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-pop {
+            animation: popIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-6px); }
+            40% { transform: translateX(6px); }
+            60% { transform: translateX(-4px); }
+            80% { transform: translateX(4px); }
+        }
+        .animate-shake {
+            animation: shake 0.36s ease-in-out;
+        }
+
+        @keyframes carDrive {
+            0%, 100% { transform: translateX(0) rotate(0deg); }
+            25% { transform: translateX(-4px) rotate(-1deg); }
+            75% { transform: translateX(4px) rotate(1deg); }
+        }
+        .animate-car {
+            animation: carDrive 1.8s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        .spinner {
+            width: 18px;
+            height: 18px;
+            border: 2.5px solid rgba(244, 63, 94, 0.25);
+            border-top-color: #f43f5e;
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+            display: inline-block;
+        }
+
+        @keyframes redGlowPulse {
+            0%, 100% {
+                box-shadow: 0 0 20px rgba(220, 38, 38, 0.65), 0 0 0 2px rgba(254, 202, 202, 0.9);
+            }
+            50% {
+                box-shadow: 0 0 34px rgba(220, 38, 38, 0.95), 0 0 0 4px rgba(252, 165, 165, 1);
+            }
+        }
+        .crimson-glow {
+            animation: redGlowPulse 1.8s ease-in-out infinite;
+        }
+
+        /* Instagram Gradient Ring */
+        .insta-ring {
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+            padding: 3.5px;
+        }
+
+        /* Confetti Canvas */
+        #confetti-canvas {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 50;
+        }
+
+        /* Smooth Dodging Elements */
+        #no-btn, .dodge-card {
+            transition: left 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), top 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), transform 0.2s ease;
+        }
+
+        #yes-btn {
+            transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+        }
+
+        /* Compact Calendar Day Cell */
+        .cal-day {
+            aspect-ratio: 1 / 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 0.42rem;
+            font-size: 0.68rem;
+            font-weight: 600;
+            transition: all 0.16s ease;
+        }
+        .cal-day:hover {
+            background-color: #ffe4e6;
+            color: #be123c;
+        }
+        .cal-day.selected {
+            background: linear-gradient(135deg, #f43f5e, #e11d48);
+            color: #ffffff;
+            box-shadow: 0 3px 8px -1px rgba(244, 63, 94, 0.5);
+            transform: scale(1.08);
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center p-3 sm:p-5 relative selection:bg-rose-200 selection:text-rose-900">
+
+    <!-- Hidden Static Form for Netlify Forms Auto-Capture -->
+    <form name="date-responses" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+        <input type="hidden" name="form-name" value="date-responses" />
+        <input type="text" name="name" />
+        <input type="text" name="instagram" />
+        <input type="text" name="date" />
+        <input type="text" name="time" />
+        <input type="text" name="location" />
+        <input type="text" name="food" />
+        <input type="text" name="vibe" />
+        <input type="text" name="submittedAt" />
+    </form>
+
+    <!-- Subtle Translucent Admin Lock Icon (Top-Left Corner) -->
+    <button id="admin-lock-btn" type="button" aria-label="بخش مدیریت"
+        class="fixed top-3 left-3 z-40 w-9 h-9 flex items-center justify-center rounded-full bg-white/55 hover:bg-white/95 text-rose-400 hover:text-rose-600 shadow-sm border border-white/80 backdrop-blur-md transition-all cursor-pointer opacity-50 hover:opacity-100">
+        <span class="text-sm leading-none">🔒</span>
+    </button>
+
+    <!-- Background Floating Hearts -->
+    <div class="bg-hearts" id="bg-hearts"></div>
+
+    <!-- Celebration Confetti Canvas -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Floating Toast Notification -->
+    <div id="global-toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2 rounded-full bg-rose-900/95 text-white text-xs font-bold shadow-lg backdrop-blur-md whitespace-nowrap">
+    </div>
+
+    <!-- Main Glassmorphism Card -->
+    <main id="app-card" class="glass-card relative z-10 w-full max-w-md rounded-3xl p-5 sm:p-7 text-center overflow-hidden">
+
+        <!-- ========================================== -->
+        <!-- STAGE 1: ONBOARDING (NAME & IG BOT)        -->
+        <!-- ========================================== -->
+        <section id="screen-1" class="screen active py-2">
+            <!-- Step 1A: Name -->
+            <div id="step-1a">
+                <div class="text-6xl sm:text-7xl mb-3 animate-bounce-soft select-none">✨💌</div>
+
+                <p class="text-xs font-bold text-rose-500 mb-1">خوش اومدی به یک دعوت خیلی خاص 🌸</p>
+                <h1 class="text-xl sm:text-2xl font-extrabold text-rose-900 mb-4 leading-relaxed">
+                    می‌تونم اسمتون رو بپرسم؟
+                </h1>
+
+                <div class="mb-4">
+                    <input id="user-name-input" type="text" autocomplete="off"
+                        placeholder="اسمت رو اینجا بنویس..."
+                        class="w-full px-4 py-3.5 rounded-2xl bg-white/95 border-2 border-rose-200 focus:border-rose-400 focus:outline-none text-center text-rose-900 font-bold text-base placeholder:text-rose-300 shadow-sm transition-all" />
+                    <p id="name-error-hint" class="hidden text-xs font-bold text-rose-600 mt-2">
+                        اول اسمت رو بنویس عزیزم 🥺
+                    </p>
+                </div>
+
+                <button id="step1a-next-btn" type="button"
+                    class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-rose-500 to-pink-500 text-white font-extrabold text-base shadow-lg shadow-rose-300/60 hover:scale-[1.02] active:scale-95 transition-all cursor-pointer">
+                    ادامه ➔
+                </button>
+            </div>
+
+            <!-- Step 1B: Online Instagram Verification Bot -->
+            <div id="step-1b" class="hidden animate-pop">
+                <div class="text-5xl sm:text-6xl mb-3 animate-bounce-soft select-none">📱😉</div>
+
+                <h2 id="insta-greeting" class="text-xl sm:text-2xl font-extrabold text-rose-900 mb-2">
+                    چه اسم قشنگی!
+                </h2>
+
+                <p class="text-sm sm:text-base text-rose-700/90 font-medium mb-5 leading-relaxed">
+                    آیدی اینستاگرامت هم بهم بده هماهنگ کنیم با هم 😉
+                </p>
+
+                <!-- LTR Input with @ prefix -->
+                <div class="mb-3">
+                    <div dir="ltr" class="flex items-center bg-white/95 border-2 border-rose-200 focus-within:border-rose-400 rounded-2xl px-3.5 py-1 shadow-sm transition-all">
+                        <span class="text-rose-400 font-extrabold text-lg select-none mr-1">@</span>
+                        <input id="insta-input" type="text" autocomplete="off" autocapitalize="none" spellcheck="false"
+                            placeholder="your_instagram_id"
+                            class="w-full py-2.5 bg-transparent focus:outline-none text-left text-rose-900 font-bold text-base placeholder:text-rose-300" />
+                    </div>
+
+                    <!-- Scanner / Error Status Box -->
+                    <div id="insta-status" class="hidden mt-3 px-3.5 py-2.5 rounded-xl text-xs font-bold flex flex-col items-center justify-center gap-1.5"></div>
+
+                    <!-- Verified Instagram Profile Card -->
+                    <div id="insta-profile-preview" class="hidden mt-3 p-4 rounded-2xl bg-white/95 border-2 border-rose-200 shadow-md animate-pop">
+                        <div class="flex flex-col items-center">
+                            <div class="insta-ring rounded-full w-20 h-20 mb-2.5 shadow-md">
+                                <div class="w-full h-full rounded-full bg-white p-0.5 overflow-hidden flex items-center justify-center">
+                                    <img id="insta-preview-img" src="" alt="پروفایل اینستاگرام" class="w-full h-full rounded-full object-cover" />
+                                </div>
+                            </div>
+                            <div dir="ltr" id="insta-preview-handle" class="font-extrabold text-rose-950 text-base mb-1">@username</div>
+                            <span id="insta-preview-badge" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-bold mb-3">
+                                پروفایل تایید شد ✅
+                            </span>
+
+                            <a id="insta-preview-link" href="#" target="_blank" rel="noopener noreferrer"
+                                class="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-pink-500 via-rose-500 to-amber-500 text-white font-extrabold text-xs shadow-sm hover:opacity-95 active:scale-95 transition-all flex items-center justify-center gap-1.5 mb-2.5">
+                                مشاهده پروفایل در اینستاگرام 🔗
+                            </a>
+
+                            <button id="confirm-insta-profile-btn" type="button"
+                                class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-extrabold text-sm shadow-md shadow-emerald-200/70 hover:scale-[1.02] active:scale-95 transition-all cursor-pointer mb-2">
+                                آره این خودمم! بریم بعدی 👉
+                            </button>
+
+                            <button id="edit-insta-profile-btn" type="button"
+                                class="w-full py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold text-xs border border-rose-200 transition-all cursor-pointer">
+                                نه اشتباه شد، ویرایش آیدی ✏️
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <button id="step1b-next-btn" type="button"
+                    class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-rose-500 to-pink-500 text-white font-extrabold text-base shadow-lg shadow-rose-300/60 hover:scale-[1.02] active:scale-95 transition-all cursor-pointer disabled:opacity-60">
+                    بررسی آیدی با ربات 🤖
+                </button>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- STAGE 2: DATE QUESTION + CONFIRMED AVATAR  -->
+        <!-- ========================================== -->
+        <section id="screen-2" class="screen">
+            <!-- ONLY User's Confirmed Instagram Profile Picture at Top -->
+            <div class="flex flex-col items-center justify-center mb-4">
+                <div class="relative flex items-center justify-center">
+                    <span class="text-xl sm:text-2xl animate-bounce-soft select-none ml-3">💖</span>
+                    <div class="insta-ring rounded-full w-28 h-28 sm:w-32 sm:h-32 shadow-xl shadow-pink-300/70">
+                        <div class="w-full h-full rounded-full bg-white p-1 overflow-hidden flex items-center justify-center">
+                            <img id="stage2-insta-avatar" src="" alt="پروفایل اینستاگرام"
+                                class="w-full h-full rounded-full object-cover" />
+                        </div>
+                    </div>
+                    <span class="text-xl sm:text-2xl animate-bounce-soft select-none mr-3" style="animation-delay: 0.4s;">✨</span>
+                </div>
+                <span dir="ltr" id="stage2-insta-handle" class="mt-2 px-3.5 py-0.5 rounded-full bg-rose-100/95 border border-rose-200 text-rose-700 text-xs font-extrabold max-w-[190px] truncate shadow-sm">
+                    @user
+                </span>
+            </div>
+
+            <!-- Dynamic Name Heading -->
+            <h2 id="invite-heading" class="text-2xl sm:text-3xl font-extrabold text-rose-900 leading-relaxed mb-2">
+                با من میای سر قرار ؟؟
+            </h2>
+
+            <!-- Playful Dodge Message -->
+            <div class="min-h-[40px] flex items-center justify-center mb-3">
+                <div id="dodge-msg" class="hidden px-4 py-1.5 rounded-full bg-rose-100 border border-rose-200 text-rose-700 text-sm font-bold shadow-sm">
+                </div>
+            </div>
+
+            <!-- Buttons Arena -->
+            <div id="buttons-arena" class="relative min-h-[128px] flex items-center justify-center gap-4 pt-2 overflow-hidden rounded-2xl">
+                <button id="yes-btn" type="button"
+                    class="relative z-20 px-8 py-3.5 rounded-2xl bg-gradient-to-r from-rose-500 to-pink-500 text-white font-extrabold text-lg shadow-lg shadow-rose-400/50 hover:shadow-rose-500/70 active:scale-95 cursor-pointer">
+                    اره ♥️
+                </button>
+
+                <button id="no-btn" type="button"
+                    class="z-30 px-7 py-3.5 rounded-2xl bg-white/95 text-gray-600 border border-gray-200 font-bold text-base shadow-sm cursor-pointer select-none">
+                    نه☹️
+                </button>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- STAGE 3: SURPRISE SCREEN                   -->
+        <!-- ========================================== -->
+        <section id="screen-3" class="screen py-4">
+            <div class="text-7xl sm:text-8xl mb-5 animate-bounce-soft select-none">😲</div>
+
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-rose-900 mb-3 leading-snug">
+                وایسا .... واقعا گفتی اره؟؟؟؟
+            </h2>
+
+            <p class="text-base sm:text-lg text-rose-700/90 font-medium leading-relaxed mb-8 px-2">
+                باورم نمیشه ! فقط چند تا سوال میپرسم جواب بده 😍
+            </p>
+
+            <button id="go-to-step4-btn" type="button"
+                class="w-full sm:w-auto px-10 py-3.5 rounded-2xl bg-gradient-to-r from-rose-500 to-pink-500 text-white font-extrabold text-lg shadow-lg shadow-rose-300/60 hover:scale-[1.03] active:scale-95 transition-all cursor-pointer">
+                بریم 😍
+            </button>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- STAGE 4: COMPACT 1405 CALENDAR & TIME      -->
+        <!-- ========================================== -->
+        <section id="screen-4" class="screen">
+            <div class="mb-2">
+                <h2 class="text-xl sm:text-2xl font-extrabold text-rose-900">
+                    کی وقتت آزاده؟؟
+                </h2>
+                <p class="text-xs sm:text-sm text-rose-600 font-medium mt-0.5">
+                    ی روز انتخاب کن
+                </p>
+            </div>
+
+            <!-- Compact Month Pair Toggle (آذر و دی | بهمن و اسفند) -->
+            <div class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-rose-100/70 mb-2.5">
+                <button id="tab-pair-0" type="button"
+                    class="py-1.5 rounded-xl text-xs font-extrabold bg-white text-rose-700 shadow-sm transition-all cursor-pointer">
+                    آذر و دی ۱۴۰۵
+                </button>
+                <button id="tab-pair-1" type="button"
+                    class="py-1.5 rounded-xl text-xs font-bold text-rose-600 hover:bg-white/60 transition-all cursor-pointer">
+                    بهمن و اسفند ۱۴۰۵
+                </button>
+            </div>
+
+            <!-- Compact Square-Like Side-by-Side 2-Month Calendar -->
+            <div class="grid grid-cols-2 gap-2 sm:gap-2.5 mb-2.5">
+                <!-- Right Month -->
+                <div class="bg-white/95 rounded-2xl p-2 border border-rose-100 shadow-sm">
+                    <div id="right-month-title" class="text-xs font-extrabold text-rose-800 bg-rose-50 rounded-xl py-1 mb-1.5">
+                        آذر ۱۴۰۵
+                    </div>
+                    <div class="grid grid-cols-7 gap-0.5 text-[10px] font-bold text-rose-400 mb-1">
+                        <span>ش</span><span>ی</span><span>د</span><span>س</span><span>چ</span><span>پ</span><span>ج</span>
+                    </div>
+                    <div id="cal-right" class="grid grid-cols-7 gap-0.5"></div>
+                </div>
+
+                <!-- Left Month -->
+                <div class="bg-white/95 rounded-2xl p-2 border border-rose-100 shadow-sm">
+                    <div id="left-month-title" class="text-xs font-extrabold text-rose-800 bg-rose-50 rounded-xl py-1 mb-1.5">
+                        دی ۱۴۰۵
+                    </div>
+                    <div class="grid grid-cols-7 gap-0.5 text-[10px] font-bold text-rose-400 mb-1">
+                        <span>ش</span><span>ی</span><span>د</span><span>س</span><span>چ</span><span>پ</span><span>ج</span>
+                    </div>
+                    <div id="cal-left" class="grid grid-cols-7 gap-0.5"></div>
+                </div>
+            </div>
+
+            <!-- Time Input + Quick-Select Chips in the Same Compact Screen -->
+            <div class="bg-white/95 rounded-2xl p-2.5 border border-rose-100 shadow-sm mb-2.5 text-right">
+                <div class="flex items-center justify-between mb-1.5">
+                    <label for="time-text-input" class="text-xs font-extrabold text-rose-800">
+                        ساعت قرار ⏰
+                    </label>
+                    <span id="selected-date-preview" class="text-[11px] font-bold text-rose-500 bg-rose-50 px-2.5 py-0.5 rounded-full">
+                        هنوز روزی انتخاب نشده
+                    </span>
+                </div>
+                <input id="time-text-input" type="text" autocomplete="off"
+                    placeholder="مثلاً ساعت ۱۸:۳۰"
+                    class="w-full px-3 py-2 rounded-xl bg-rose-50/50 border-2 border-rose-100 focus:border-rose-400 focus:bg-white focus:outline-none text-center text-rose-900 font-bold text-sm placeholder:text-rose-300 transition-all mb-2" />
+                <div id="quick-time-chips" class="flex flex-wrap items-center justify-center gap-1.5"></div>
+            </div>
+
+            <!-- Continue Button -->
+            <button id="go-to-step5-btn" type="button" disabled
+                class="w-full py-3 rounded-2xl bg-gradient-to-r from-rose-500 to-pink-500 text-white font-extrabold text-base shadow-lg shadow-rose-300/50 transition-all cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed">
+                مرحله بعدی ⬅️
+            </button>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- STAGE 5: LOCATION SELECTION                -->
+        <!-- ========================================== -->
+        <section id="screen-5" class="screen">
+            <h2 class="text-2xl font-extrabold text-rose-900 mb-4">
+                کجا بریم؟ 📍
+            </h2>
+
+            <!-- Two Main Choice Cards -->
+            <div class="grid grid-cols-2 gap-3 mb-4">
+                <button id="loc-shiraz-btn" type="button"
+                    class="py-3.5 px-3 rounded-2xl border-2 border-rose-200 bg-white/90 text-rose-900 font-extrabold text-base shadow-sm hover:border-rose-400 transition-all cursor-pointer">
+                    شیراز
+                </button>
+                <button id="loc-other-btn" type="button"
+                    class="py-3.5 px-3 rounded-2xl border-2 border-rose-200 bg-white/90 text-rose-900 font-extrabold text-base shadow-sm hover:border-rose-400 transition-all cursor-pointer">
+                    یه جای دیگه
+                </button>
+            </div>
+
+            <!-- Shiraz 6 Visual Cards -->
+            <div id="shiraz-venues-container" class="hidden animate-pop">
+                <p class="text-xs font-bold text-rose-600 mb-2.5">یکی از این جاهای قشنگ شیراز رو انتخاب کن:</p>
+                <div id="shiraz-venues-grid" class="grid grid-cols-2 gap-2.5 text-right"></div>
+            </div>
+
+            <!-- Custom Location Input -->
+            <div id="other-location-container" class="hidden animate-pop mt-2">
+                <input id="custom-location-input" type="text" autocomplete="off"
+                    placeholder="اسم مکان دلخواهت رو بنویس..."
+                    class="w-full px-4 py-3.5 rounded-2xl bg-white/95 border-2 border-rose-200 focus:border-rose-400 focus:outline-none text-center text-rose-900 font-bold text-sm placeholder:text-rose-300 shadow-sm mb-2 transition-all" />
+                <p id="location-error-hint" class="hidden text-xs font-bold text-rose-600 mb-2">
+                    اسم مکان دلخواهت رو بنویس عزیزم 🥺
+                </p>
+                <button id="confirm-other-loc-btn" type="button"
+                    class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-rose-500 to-pink-500 text-white font-extrabold text-base shadow-lg shadow-rose-300/60 hover:scale-[1.02] active:scale-95 transition-all cursor-pointer">
+                    تایید و ادامه ➔
+                </button>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- STAGE 6: FOOD SELECTION                    -->
+        <!-- ========================================== -->
+        <section id="screen-6" class="screen">
+            <div class="text-5xl sm:text-6xl mb-1 animate-bounce-soft select-none">😋</div>
+            <h2 class="text-2xl font-extrabold text-rose-900 mb-4">
+                چی بخوریم؟
+            </h2>
+
+            <!-- 5 Appetizing Food Cards -->
+            <div id="food-list" class="grid grid-cols-1 gap-2.5 mb-2 text-right"></div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- STAGE 7: RELATIONSHIP VIBE 😊🥰             -->
+        <!-- ========================================== -->
+        <section id="screen-7" class="screen">
+            <div class="text-5xl sm:text-6xl mb-2 animate-bounce-soft select-none">😊🥰</div>
+
+            <!-- Playful Dodge Message Inside Stage 7 -->
+            <div class="min-h-[34px] flex items-center justify-center mb-2">
+                <div id="mood-dodge-msg" class="hidden px-3.5 py-1 rounded-full bg-rose-100 border border-rose-200 text-rose-700 text-xs font-bold shadow-sm">
+                </div>
+            </div>
+
+            <!-- 4 Option Cards -->
+            <div id="mood-list" class="relative grid grid-cols-1 gap-2.5 mb-2 text-right min-h-[350px] overflow-hidden rounded-2xl p-1"></div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- STAGE 8: FINAL SUMMARY & CELEBRATION       -->
+        <!-- ========================================== -->
+        <section id="screen-8" class="screen py-2">
+            <div class="flex justify-center items-center gap-2 mb-3">
+                <span class="text-2xl animate-pulse">💖</span>
+                <div class="text-6xl animate-car select-none">🚗</div>
+                <span class="text-2xl animate-pulse">✨</span>
+            </div>
+
+            <h2 class="text-2xl font-extrabold text-rose-900 mb-4">
+                خوشحالم ک قبول کردی 😍
+            </h2>
+
+            <!-- Clean Summary Card of ALL Selections -->
+            <div id="final-summary-box" class="bg-white/95 rounded-2xl p-4 border border-rose-200/80 shadow-sm text-right space-y-2 mb-5 text-sm">
+            </div>
+
+            <!-- Bold Bottom Line -->
+            <p class="text-lg sm:text-xl font-extrabold text-rose-800 mb-5">
+                آماده باش میام دنبالت 😁🚗
+            </p>
+
+            <!-- Subtle Footer -->
+            <p class="text-[11px] sm:text-xs text-rose-500/85 font-medium tracking-tight pt-3 border-t border-rose-100/80">
+                آدمای عادی پیام میدن ولی من برات سایت ساختم 😌
+            </p>
+        </section>
+
+    </main>
+
+    <!-- ========================================== -->
+    <!-- ADMIN PASSWORD MODAL                       -->
+    <!-- ========================================== -->
+    <div id="password-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-rose-950/45 backdrop-blur-sm">
+        <div class="bg-white w-full max-w-xs rounded-3xl p-5 shadow-2xl border border-rose-100 text-center">
+            <div class="text-3xl mb-2">🔐</div>
+            <h3 class="text-lg font-extrabold text-rose-900 mb-1">ورود به بخش مدیریت</h3>
+            <p class="text-xs text-gray-500 mb-4">رمز عبور را وارد کنید</p>
+
+            <input id="admin-pass-input" type="password" inputmode="text" autocomplete="off" placeholder="••••••"
+                class="w-full px-4 py-2.5 rounded-2xl bg-rose-50/70 border-2 border-rose-200 focus:border-rose-400 focus:outline-none text-center text-rose-900 font-extrabold tracking-widest text-lg mb-2" />
+
+            <p id="pass-error-msg" class="hidden text-xs font-bold text-red-500 mb-3">
+                رمز اشتباه است!
+            </p>
+
+            <div class="flex gap-2 mt-2">
+                <button id="submit-pass-btn" type="button"
+                    class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-rose-500 to-pink-500 text-white font-bold text-sm shadow-md cursor-pointer">
+                    ورود
+                </button>
+                <button id="cancel-pass-btn" type="button"
+                    class="px-4 py-2.5 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-600 font-bold text-sm cursor-pointer">
+                    بستن
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- ADMIN DASHBOARD MODAL                      -->
+    <!-- ========================================== -->
+    <div id="admin-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-rose-950/45 backdrop-blur-sm">
+        <div class="bg-white w-full max-w-md rounded-3xl p-5 shadow-2xl border border-rose-100 max-h-[85vh] flex flex-col">
+            <div class="flex items-center justify-between pb-3 mb-3 border-b border-rose-100">
+                <div class="flex items-center gap-2">
+                    <h3 class="text-lg font-extrabold text-rose-900">داشبورد مدیریت 💌</h3>
+                    <span id="admin-total-count" class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 text-xs font-extrabold">۰</span>
+                </div>
+                <button id="close-admin-btn" type="button"
+                    class="px-3 py-1.5 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-600 font-bold text-xs transition cursor-pointer">
+                    بستن ✕
+                </button>
+            </div>
+
+            <!-- Cloud Sync Status Pill -->
+            <div id="cloud-status-pill" class="text-[11px] font-bold text-center py-1 px-3 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 mb-3">
+                در حال اتصال به پایگاه داده...
+            </div>
+
+            <!-- Saved Submissions List -->
+            <div id="admin-submissions-list" class="overflow-y-auto space-y-2.5 flex-1 text-right pr-0.5 mb-2"></div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, addDoc, deleteDoc, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        /* =========================================================
+           FIREBASE CLOUD STORAGE SETUP (MULTI-USER REALTIME)
+        ========================================================= */
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+        let cloudReady = false;
+        let cloudSubmissions = [];
+        let memorySubmissions = [];
+        let unsubscribeSnapshot = null;
+
+        async function initCloudStorage() {
+            const statusPill = document.getElementById('cloud-status-pill');
+            try {
+                if (typeof __firebase_config === 'undefined' || !__firebase_config) {
+                    statusPill.textContent = 'ذخیره‌سازی فعال (حالت مستقل + فرم Netlify) ✅';
+                    return;
+                }
+                const firebaseConfig = JSON.parse(__firebase_config);
+                const app = initializeApp(firebaseConfig);
+                db = getFirestore(app);
+                auth = getAuth(app);
+
+                // RULE 3: Authenticate FIRST before any Firestore operation
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    const cred = await signInWithCustomToken(auth, __initial_auth_token);
+                    currentUser = cred.user;
+                } else {
+                    const cred = await signInAnonymously(auth);
+                    currentUser = cred.user;
+                }
+
+                cloudReady = true;
+                statusPill.textContent = 'متصل به پایگاه داده آنلاین (همگام‌سازی لحظه‌ای) ☁️✅';
+                subscribeToSubmissions();
+            } catch (err) {
+                console.warn('Cloud init fallback:', err);
+                statusPill.textContent = 'حالت ذخیره آفلاین + فرم Netlify فعال است ✅';
+            }
+        }
+
+        function getPublicCollectionRef() {
+            // RULE 1: Strict public data path
+            return collection(db, 'artifacts', appId, 'public', 'data', 'date_invitations');
+        }
+
+        function subscribeToSubmissions() {
+            if (!cloudReady || !currentUser || !db) return;
+            if (unsubscribeSnapshot) unsubscribeSnapshot();
+
+            // RULE 2: Simple collection() query without orderBy/limit; sort in JS memory
+            unsubscribeSnapshot = onSnapshot(
+                getPublicCollectionRef(),
+                (snapshot) => {
+                    const items = [];
+                    snapshot.forEach((docSnap) => {
+                        items.push({ docId: docSnap.id, ...docSnap.data() });
+                    });
+                    // Sort newest first in memory
+                    items.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+                    cloudSubmissions = items;
+                    if (!adminModal.classList.contains('hidden')) {
+                        renderAdminDashboard();
+                    }
+                },
+                (error) => {
+                    console.error('Firestore snapshot error:', error);
+                }
+            );
+        }
+
+        /* =========================================================
+           STATE & CONSTANTS
+        ========================================================= */
+        const ADMIN_PASS = '1380aa';
+
+        const state = {
+            userName: '',
+            instagram: '',
+            instagramAvatar: '',
+            dodgeCount: 0,
+            selectedDateText: null,
+            selectedTime: '',
+            selectedLocation: null,
+            selectedFood: null,
+            selectedVibe: null,
+            calendarPage: 0 // 0 = آذر و دی ۱۴۰۵, 1 = بهمن و اسفند ۱۴۰۵
+        };
+
+        const dodgeMessages = [
+            'ی بار دیگه فکر کن😢',
+            'نه نمیشه',
+            'دکمه رو نمیتونی بزنی 😂',
+            'لجباز نباش😒',
+            'بیخیال شو و آره رو بزن😉'
+        ];
+
+        const blockedUsernames = new Set([
+            'test', 'testing', 'asdf', 'asdfg', 'qwerty', '1234', '12345', '123456',
+            'none', 'nadaram', 'nadarm', 'nadrm', 'hichi', 'null', 'fake', 'admin',
+            'user', 'username', 'instagram', 'insta', 'abcd', 'aaaa', 'bbbb',
+            '0000', '1111', '2222', 'noone', 'nobody', 'anonymous'
+        ]);
+
+        const persianDigits = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+
+        function toPersianNum(num) {
+            return String(num).replace(/\d/g, d => persianDigits[Number(d)]);
+        }
+
+        function toEnglishDigits(str) {
+            return String(str)
+                .replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d))
+                .replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+        }
+
+        function formatPersianTimestamp(ts) {
+            try {
+                return new Intl.DateTimeFormat('fa-IR', {
+                    dateStyle: 'medium',
+                    timeStyle: 'short'
+                }).format(new Date(ts));
+            } catch {
+                return new Date(ts).toLocaleString();
+            }
+        }
+
+        function getStylizedAvatar(username) {
+            const label = encodeURIComponent((username || 'IG').slice(0, 2).toUpperCase());
+            return `https://placehold.co/256x256/ec4899/ffffff?text=${label}`;
+        }
+
+        function showToast(text) {
+            const toast = document.getElementById('global-toast');
+            toast.textContent = text;
+            toast.classList.remove('hidden', 'animate-pop');
+            void toast.offsetWidth;
+            toast.classList.add('animate-pop');
+            clearTimeout(toast._timer);
+            toast._timer = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 2400);
+        }
+
+        function copyTextFallback(text) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast('اطلاعات کپی شد ✅');
+            } catch {
+                showToast('کپی انجام نشد');
+            }
+            document.body.removeChild(ta);
+        }
+
+        /* =========================================================
+           FLOATING BACKGROUND HEARTS
+        ========================================================= */
+        function initBackgroundHearts() {
+            const container = document.getElementById('bg-hearts');
+            const hearts = ['♥️', '💖', '💕', '🌸', '✨'];
+            for (let i = 0; i < 16; i++) {
+                const el = document.createElement('span');
+                el.className = 'floating-heart';
+                el.textContent = hearts[i % hearts.length];
+                el.style.left = Math.random() * 100 + 'vw';
+                el.style.fontSize = (14 + Math.random() * 15) + 'px';
+                el.style.animationDuration = (9 + Math.random() * 10) + 's';
+                el.style.animationDelay = (Math.random() * 8) + 's';
+                container.appendChild(el);
+            }
+        }
+
+        /* =========================================================
+           CONFETTI & HEARTS CELEBRATION
+        ========================================================= */
+        const confettiCanvas = document.getElementById('confetti-canvas');
+        const ctx = confettiCanvas.getContext('2d');
+        let particles = [];
+        let animFrameId = null;
+
+        function resizeCanvas() {
+            confettiCanvas.width = window.innerWidth;
+            confettiCanvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function launchCelebration(count = 85) {
+            const colors = ['#f43f5e', '#fb7185', '#dc2626', '#f59e0b', '#ec4899', '#ffffff'];
+            const shapes = ['heart', 'circle', 'rect'];
+            for (let i = 0; i < count; i++) {
+                particles.push({
+                    x: window.innerWidth / 2 + (Math.random() - 0.5) * 160,
+                    y: window.innerHeight / 2 + (Math.random() - 0.5) * 80,
+                    vx: (Math.random() - 0.5) * 11,
+                    vy: -Math.random() * 10 - 3,
+                    gravity: 0.22,
+                    size: 6 + Math.random() * 8,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    shape: shapes[Math.floor(Math.random() * shapes.length)],
+                    rotation: Math.random() * Math.PI * 2,
+                    vRot: (Math.random() - 0.5) * 0.2,
+                    alpha: 1
+                });
+            }
+            if (!animFrameId) animateConfetti();
+        }
+
+        function drawHeart(c, x, y, size) {
+            c.beginPath();
+            const topCurveHeight = size * 0.3;
+            c.moveTo(x, y + topCurveHeight);
+            c.bezierCurveTo(x, y, x - size / 2, y, x - size / 2, y + topCurveHeight);
+            c.bezierCurveTo(x - size / 2, y + (size + topCurveHeight) / 2, x, y + (size + topCurveHeight) / 1.2, x, y + size);
+            c.bezierCurveTo(x, y + (size + topCurveHeight) / 1.2, x + size / 2, y + (size + topCurveHeight) / 2, x + size / 2, y + topCurveHeight);
+            c.bezierCurveTo(x + size / 2, y, x, y, x, y + topCurveHeight);
+            c.closePath();
+            c.fill();
+        }
+
+        function animateConfetti() {
+            ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+            particles = particles.filter(p => p.alpha > 0.02 && p.y < confettiCanvas.height + 40);
+
+            for (const p of particles) {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += p.gravity;
+                p.rotation += p.vRot;
+                p.alpha -= 0.008;
+
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, p.alpha);
+                ctx.translate(p.x, p.y);
+                ctx.rotate(p.rotation);
+                ctx.fillStyle = p.color;
+
+                if (p.shape === 'heart') {
+                    drawHeart(ctx, 0, -p.size / 2, p.size);
+                } else if (p.shape === 'circle') {
+                    ctx.beginPath();
+                    ctx.arc(0, 0, p.size / 2.2, 0, Math.PI * 2);
+                    ctx.fill();
+                } else {
+                    ctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2);
+                }
+                ctx.restore();
+            }
+
+            if (particles.length > 0) {
+                animFrameId = requestAnimationFrame(animateConfetti);
+            } else {
+                animFrameId = null;
+            }
+        }
+
+        /* =========================================================
+           SCREEN NAVIGATION
+        ========================================================= */
+        function goToScreen(num) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            const target = document.getElementById(`screen-${num}`);
+            if (target) target.classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /* =========================================================
+           STAGE 1: NAME (1A) & INSTAGRAM VERIFICATION BOT (1B)
+        ========================================================= */
+        const step1a = document.getElementById('step-1a');
+        const step1b = document.getElementById('step-1b');
+        const nameInput = document.getElementById('user-name-input');
+        const nameErrorHint = document.getElementById('name-error-hint');
+        const step1aNextBtn = document.getElementById('step1a-next-btn');
+
+        const instaGreeting = document.getElementById('insta-greeting');
+        const instaInput = document.getElementById('insta-input');
+        const instaStatus = document.getElementById('insta-status');
+        const instaProfilePreview = document.getElementById('insta-profile-preview');
+        const instaPreviewImg = document.getElementById('insta-preview-img');
+        const instaPreviewHandle = document.getElementById('insta-preview-handle');
+        const instaPreviewBadge = document.getElementById('insta-preview-badge');
+        const instaPreviewLink = document.getElementById('insta-preview-link');
+        const confirmInstaProfileBtn = document.getElementById('confirm-insta-profile-btn');
+        const editInstaProfileBtn = document.getElementById('edit-insta-profile-btn');
+        const step1bNextBtn = document.getElementById('step1b-next-btn');
+        const inviteHeading = document.getElementById('invite-heading');
+
+        function submitStep1A() {
+            const val = nameInput.value.trim();
+            if (!val) {
+                nameErrorHint.classList.remove('hidden');
+                nameInput.classList.remove('animate-shake');
+                void nameInput.offsetWidth;
+                nameInput.classList.add('animate-shake');
+                nameInput.focus();
+                return;
+            }
+            state.userName = val;
+            inviteHeading.textContent = `${val} با من میای سر قرار ؟؟`;
+            instaGreeting.textContent = `خوشبختم ${val} جان 🌸`;
+            nameErrorHint.classList.add('hidden');
+
+            step1a.classList.add('hidden');
+            step1b.classList.remove('hidden');
+            setTimeout(() => instaInput.focus(), 120);
+        }
+
+        step1aNextBtn.addEventListener('click', submitStep1A);
+        nameInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') submitStep1A();
+            else nameErrorHint.classList.add('hidden');
+        });
+
+        function isValidInstagramUsername(raw) {
+            const cleaned = raw.replace(/\s+/g, '').replace(/^@+/, '').toLowerCase();
+            if (cleaned.length < 1 || cleaned.length > 30) return false;
+            if (cleaned.includes('..')) return false;
+            if (/^\d+$/.test(cleaned)) return false;
+            if (blockedUsernames.has(cleaned)) return false;
+            if (cleaned.length > 2 && /^(.)\1+$/.test(cleaned)) return false;
+            const regex = /^[a-zA-Z0-9_](?:[a-zA-Z0-9._]{0,28}[a-zA-Z0-9_])?$/;
+            return regex.test(cleaned);
+        }
+
+        function showFakeInstaError() {
+            step1bNextBtn.disabled = false;
+            instaProfilePreview.classList.add('hidden');
+            instaStatus.className = 'mt-3 px-3.5 py-2.5 rounded-xl text-xs font-bold flex flex-col items-center justify-center gap-1 bg-red-50 text-red-600 border border-red-200 animate-shake';
+            instaStatus.innerHTML = `<span class="text-sm font-extrabold">میخوای گولم بزنی ☹️😂</span>`;
+            instaStatus.classList.remove('hidden');
+            instaInput.focus();
+        }
+
+        function showFoundProfileCard(username, avatarUrl, isLiveAvatar = true) {
+            const finalAvatar = avatarUrl || getStylizedAvatar(username);
+            state.instagram = username;
+            state.instagramAvatar = finalAvatar;
+            step1bNextBtn.disabled = false;
+            instaStatus.classList.add('hidden');
+
+            instaPreviewHandle.textContent = `@${username}`;
+            instaPreviewLink.href = `https://instagram.com/${encodeURIComponent(username)}`;
+            instaPreviewImg.src = finalAvatar;
+            instaPreviewImg.onerror = () => {
+                instaPreviewImg.src = getStylizedAvatar(username);
+            };
+            instaPreviewBadge.textContent = isLiveAvatar ? 'پروفایل پیدا شد ✅' : 'آیدی معتبر و تایید شد ✅';
+
+            // Sync Stage 2 Instagram avatar & handle
+            const stage2Avatar = document.getElementById('stage2-insta-avatar');
+            const stage2Handle = document.getElementById('stage2-insta-handle');
+            stage2Avatar.src = finalAvatar;
+            stage2Avatar.onerror = () => {
+                stage2Avatar.src = getStylizedAvatar(username);
+            };
+            stage2Handle.textContent = `@${username}`;
+
+            instaProfilePreview.classList.remove('hidden');
+        }
+
+        function testImageLoad(url, timeoutMs = 4500) {
+            return new Promise((resolve) => {
+                const img = new Image();
+                let settled = false;
+                const timer = setTimeout(() => {
+                    if (!settled) { settled = true; resolve('timeout'); }
+                }, timeoutMs);
+                img.onload = () => {
+                    if (!settled) { settled = true; clearTimeout(timer); resolve('loaded'); }
+                };
+                img.onerror = () => {
+                    if (!settled) { settled = true; clearTimeout(timer); resolve('error'); }
+                };
+                img.src = url;
+            });
+        }
+
+        async function submitStep1B() {
+            const rawVal = instaInput.value.replace(/\s+/g, '').replace(/^@+/, '').toLowerCase();
+            instaInput.value = rawVal;
+            instaProfilePreview.classList.add('hidden');
+            step1bNextBtn.disabled = true;
+
+            instaStatus.className = 'mt-3 px-3.5 py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-2 bg-rose-50 text-rose-700 border border-rose-200';
+            instaStatus.innerHTML = `<span class="spinner"></span><span>در حال اتصال به اینستاگرام و بررسی آیدی...</span>`;
+            instaStatus.classList.remove('hidden');
+
+            if (!isValidInstagramUsername(rawVal)) {
+                setTimeout(() => showFakeInstaError(), 650);
+                return;
+            }
+
+            const jsonUrl = `https://unavatar.io/instagram/${encodeURIComponent(rawVal)}?json`;
+            const avatarUrl = `https://unavatar.io/instagram/${encodeURIComponent(rawVal)}?fallback=false`;
+
+            const controller = new AbortController();
+            const timeoutId = setTimeout(() => controller.abort(), 5000);
+
+            try {
+                const res = await fetch(jsonUrl, { signal: controller.signal });
+                clearTimeout(timeoutId);
+
+                if (res.status === 404) {
+                    showFakeInstaError();
+                    return;
+                }
+
+                if (res.ok) {
+                    const data = await res.json().catch(() => null);
+                    const candidateImg = (data && data.url) ? data.url : avatarUrl;
+                    const imgStatus = await testImageLoad(candidateImg, 4000);
+                    if (imgStatus === 'loaded') {
+                        showFoundProfileCard(rawVal, candidateImg, true);
+                    } else if (imgStatus === 'error') {
+                        showFakeInstaError();
+                    } else {
+                        showFoundProfileCard(rawVal, null, false);
+                    }
+                    return;
+                }
+
+                const directStatus = await testImageLoad(avatarUrl, 4000);
+                showFoundProfileCard(rawVal, directStatus === 'loaded' ? avatarUrl : null, directStatus === 'loaded');
+            } catch {
+                clearTimeout(timeoutId);
+                const directStatus = await testImageLoad(avatarUrl, 3500);
+                showFoundProfileCard(rawVal, directStatus === 'loaded' ? avatarUrl : null, directStatus === 'loaded');
+            }
+        }
+
+        confirmInstaProfileBtn.addEventListener('click', () => goToScreen(2));
+        editInstaProfileBtn.addEventListener('click', () => {
+            instaProfilePreview.classList.add('hidden');
+            instaStatus.classList.add('hidden');
+            instaInput.focus();
+            instaInput.select();
+        });
+
+        step1bNextBtn.addEventListener('click', submitStep1B);
+        instaInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && !step1bNextBtn.disabled) submitStep1B();
+            else if (!step1bNextBtn.disabled) {
+                instaStatus.classList.add('hidden');
+                instaProfilePreview.classList.add('hidden');
+            }
+        });
+
+        /* =========================================================
+           STAGE 2: DODGING "NO" BUTTON LOGIC
+        ========================================================= */
+        const noBtn = document.getElementById('no-btn');
+        const yesBtn = document.getElementById('yes-btn');
+        const dodgeMsg = document.getElementById('dodge-msg');
+        const arena = document.getElementById('buttons-arena');
+
+        function handleNoDodge(e) {
+            if (e) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+
+            const msgIndex = state.dodgeCount % dodgeMessages.length;
+            dodgeMsg.textContent = dodgeMessages[msgIndex];
+            dodgeMsg.classList.remove('hidden', 'animate-pop');
+            void dodgeMsg.offsetWidth;
+            dodgeMsg.classList.add('animate-pop');
+
+            state.dodgeCount++;
+
+            const newScale = Math.min(1 + state.dodgeCount * 0.055, 1.32);
+            yesBtn.style.transform = `scale(${newScale})`;
+
+            const arenaRect = arena.getBoundingClientRect();
+            const btnWidth = noBtn.offsetWidth;
+            const btnHeight = noBtn.offsetHeight;
+
+            const maxLeft = Math.max(8, arenaRect.width - btnWidth - 8);
+            const maxTop = Math.max(8, arenaRect.height - btnHeight - 8);
+
+            noBtn.style.position = 'absolute';
+
+            const currentLeft = parseFloat(noBtn.style.left) || 0;
+            const currentTop = parseFloat(noBtn.style.top) || 0;
+            let randLeft, randTop, tries = 0;
+
+            do {
+                randLeft = Math.floor(Math.random() * maxLeft);
+                randTop = Math.floor(Math.random() * maxTop);
+                tries++;
+            } while (Math.hypot(randLeft - currentLeft, randTop - currentTop) < 55 && tries < 12);
+
+            noBtn.style.left = `${randLeft}px`;
+            noBtn.style.top = `${randTop}px`;
+        }
+
+        noBtn.addEventListener('mouseenter', handleNoDodge);
+        noBtn.addEventListener('touchstart', handleNoDodge, { passive: false });
+        noBtn.addEventListener('click', handleNoDodge);
+
+        yesBtn.addEventListener('click', () => {
+            launchCelebration(45);
+            goToScreen(3);
+        });
+
+        /* =========================================================
+           STAGE 3 -> STAGE 4
+        ========================================================= */
+        document.getElementById('go-to-step4-btn').addEventListener('click', () => goToScreen(4));
+
+        /* =========================================================
+           STAGE 4: COMPACT 1405 CALENDAR & TIME
+        ========================================================= */
+        const calendarPairs = [
+            {
+                right: { name: 'آذر ۱۴۰۵', days: 30, startDay: 1 },
+                left:  { name: 'دی ۱۴۰۵',  days: 30, startDay: 3 }
+            },
+            {
+                right: { name: 'بهمن ۱۴۰۵',  days: 30, startDay: 5 },
+                left:  { name: 'اسفند ۱۴۰۵', days: 29, startDay: 0 }
+            }
+        ];
+
+        const tabPair0 = document.getElementById('tab-pair-0');
+        const tabPair1 = document.getElementById('tab-pair-1');
+        const rightMonthTitle = document.getElementById('right-month-title');
+        const leftMonthTitle = document.getElementById('left-month-title');
+        const timeTextInput = document.getElementById('time-text-input');
+        const selectedDatePreview = document.getElementById('selected-date-preview');
+        const goToStep5Btn = document.getElementById('go-to-step5-btn');
+
+        function updateStep4Button() {
+            const hasDate = Boolean(state.selectedDateText);
+            const hasTime = Boolean(state.selectedTime && state.selectedTime.trim().length > 0);
+            goToStep5Btn.disabled = !(hasDate && hasTime);
+        }
+
+        function buildMonthGrid(containerId, monthObj) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = '';
+
+            for (let i = 0; i < monthObj.startDay; i++) {
+                container.appendChild(document.createElement('div'));
+            }
+
+            for (let day = 1; day <= monthObj.days; day++) {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                const fullDate = `${toPersianNum(day)} ${monthObj.name}`;
+                const isSelected = state.selectedDateText === fullDate;
+
+                btn.className = `cal-day cursor-pointer ${isSelected ? 'selected' : 'text-gray-700'}`;
+                btn.textContent = toPersianNum(day);
+
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.cal-day.selected').forEach(el => el.classList.remove('selected'));
+                    btn.classList.add('selected');
+                    state.selectedDateText = fullDate;
+                    selectedDatePreview.textContent = fullDate;
+                    updateStep4Button();
+                });
+
+                container.appendChild(btn);
+            }
+        }
+
+        function renderCalendarPage() {
+            const pair = calendarPairs[state.calendarPage];
+            rightMonthTitle.textContent = pair.right.name;
+            leftMonthTitle.textContent = pair.left.name;
+
+            buildMonthGrid('cal-right', pair.right);
+            buildMonthGrid('cal-left', pair.left);
+
+            if (state.calendarPage === 0) {
+                tabPair0.className = 'py-1.5 rounded-xl text-xs font-extrabold bg-white text-rose-700 shadow-sm transition-all cursor-pointer';
+                tabPair1.className = 'py-1.5 rounded-xl text-xs font-bold text-rose-600 hover:bg-white/60 transition-all cursor-pointer';
+            } else {
+                tabPair1.className = 'py-1.5 rounded-xl text-xs font-extrabold bg-white text-rose-700 shadow-sm transition-all cursor-pointer';
+                tabPair0.className = 'py-1.5 rounded-xl text-xs font-bold text-rose-600 hover:bg-white/60 transition-all cursor-pointer';
+            }
+        }
+
+        function initQuickTimeChips() {
+            const chips = ['۱۷:۰۰', '۱۸:۰۰', '۱۸:۳۰', '۱۹:۳۰', '۲۰:۳۰'];
+            const container = document.getElementById('quick-time-chips');
+            container.innerHTML = '';
+            chips.forEach(t => {
+                const chip = document.createElement('button');
+                chip.type = 'button';
+                chip.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-50 text-rose-700 border border-rose-200/80 hover:bg-rose-500 hover:text-white transition cursor-pointer';
+                chip.textContent = t;
+                chip.addEventListener('click', () => {
+                    timeTextInput.value = `ساعت ${t}`;
+                    state.selectedTime = `ساعت ${t}`;
+                    updateStep4Button();
+                });
+                container.appendChild(chip);
+            });
+        }
+
+        tabPair0.addEventListener('click', () => { state.calendarPage = 0; renderCalendarPage(); });
+        tabPair1.addEventListener('click', () => { state.calendarPage = 1; renderCalendarPage(); });
+
+        timeTextInput.addEventListener('input', () => {
+            state.selectedTime = timeTextInput.value.trim();
+            updateStep4Button();
+        });
+
+        renderCalendarPage();
+        initQuickTimeChips();
+
+        goToStep5Btn.addEventListener('click', () => {
+            if (!state.selectedDateText || !state.selectedTime.trim()) return;
+            goToScreen(5);
+        });
+
+        /* =========================================================
+           STAGE 5: LOCATION SELECTION
+        ========================================================= */
+        const locShirazBtn = document.getElementById('loc-shiraz-btn');
+        const locOtherBtn = document.getElementById('loc-other-btn');
+        const shirazContainer = document.getElementById('shiraz-venues-container');
+        const shirazGrid = document.getElementById('shiraz-venues-grid');
+        const otherContainer = document.getElementById('other-location-container');
+        const customLocInput = document.getElementById('custom-location-input');
+        const locErrorHint = document.getElementById('location-error-hint');
+        const confirmOtherLocBtn = document.getElementById('confirm-other-loc-btn');
+
+        const shirazVenues = [
+            {
+                id: 'کاخ پارسه با اجرای فرشید حکمتی',
+                title: 'کاخ پارسه با اجرای فرشید حکمتی',
+                emoji: '🏛️',
+                img: 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=400&q=80'
+            },
+            {
+                id: 'پاییزی ترین کافه شیراز',
+                title: 'پاییزی ترین کافه شیراز',
+                emoji: '🍂',
+                img: 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=400&q=80'
+            },
+            {
+                id: 'قشنگ ترین کافه شیراز',
+                title: 'قشنگ ترین کافه شیراز',
+                emoji: '✨',
+                img: 'https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=400&q=80'
+            },
+            {
+                id: 'روف گاردن',
+                title: 'روف گاردن',
+                emoji: '🌆',
+                img: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=400&q=80'
+            },
+            {
+                id: 'رادفر',
+                title: 'رادفر',
+                emoji: '☕',
+                img: 'https://images.unsplash.com/photo-1559925393-8be0ec4767c8?auto=format&fit=crop&w=400&q=80'
+            },
+            {
+                id: 'سینما',
+                title: 'سینما',
+                emoji: '🎬',
+                img: 'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=400&q=80'
+            }
+        ];
+
+        function initShirazVenues() {
+            shirazGrid.innerHTML = '';
+            shirazVenues.forEach(venue => {
+                const card = document.createElement('button');
+                card.type = 'button';
+                card.className = 'group flex flex-col overflow-hidden rounded-2xl bg-white/95 border-2 border-rose-100 hover:border-rose-400 shadow-sm hover:shadow-md transition-all cursor-pointer text-right active:scale-95';
+                card.innerHTML = `
+                    <div class="w-full h-24 overflow-hidden bg-rose-50 relative flex items-center justify-center">
+                        <img src="${venue.img}" alt="${venue.title}"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                        <span class="hidden items-center justify-center w-full h-full text-3xl">${venue.emoji}</span>
+                    </div>
+                    <div class="p-2 flex-1 flex items-center justify-center text-center">
+                        <span class="text-xs font-extrabold text-rose-900 leading-snug">${venue.title}</span>
+                    </div>
+                `;
+                card.addEventListener('click', () => {
+                    state.selectedLocation = `شیراز - ${venue.title}`;
+                    goToScreen(6);
+                });
+                shirazGrid.appendChild(card);
+            });
+        }
+        initShirazVenues();
+
+        locShirazBtn.addEventListener('click', () => {
+            locShirazBtn.classList.add('bg-rose-500', 'text-white', 'border-rose-500', 'shadow-md');
+            locShirazBtn.classList.remove('bg-white/90', 'text-rose-900', 'border-rose-200');
+            locOtherBtn.classList.remove('bg-rose-500', 'text-white', 'border-rose-500', 'shadow-md');
+            locOtherBtn.classList.add('bg-white/90', 'text-rose-900', 'border-rose-200');
+
+            otherContainer.classList.add('hidden');
+            shirazContainer.classList.remove('hidden');
+        });
+
+        locOtherBtn.addEventListener('click', () => {
+            locOtherBtn.classList.add('bg-rose-500', 'text-white', 'border-rose-500', 'shadow-md');
+            locOtherBtn.classList.remove('bg-white/90', 'text-rose-900', 'border-rose-200');
+            locShirazBtn.classList.remove('bg-rose-500', 'text-white', 'border-rose-500', 'shadow-md');
+            locShirazBtn.classList.add('bg-white/90', 'text-rose-900', 'border-rose-200');
+
+            shirazContainer.classList.add('hidden');
+            otherContainer.classList.remove('hidden');
+            setTimeout(() => customLocInput.focus(), 100);
+        });
+
+        function submitCustomLocation() {
+            const val = customLocInput.value.trim();
+            if (!val) {
+                locErrorHint.classList.remove('hidden');
+                customLocInput.classList.remove('animate-shake');
+                void customLocInput.offsetWidth;
+                customLocInput.classList.add('animate-shake');
+                customLocInput.focus();
+                return;
+            }
+            state.selectedLocation = val;
+            locErrorHint.classList.add('hidden');
+            goToScreen(6);
+        }
+
+        confirmOtherLocBtn.addEventListener('click', submitCustomLocation);
+        customLocInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') submitCustomLocation();
+            else locErrorHint.classList.add('hidden');
+        });
+
+        /* =========================================================
+           STAGE 6: FOOD SELECTION
+        ========================================================= */
+        const foodOptions = [
+            {
+                id: 'پیتزا',
+                title: 'پیتزا',
+                subtitle: 'داغ و کشدار و خوشمزه',
+                emoji: '🍕',
+                img: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=300&q=80'
+            },
+            {
+                id: 'برگر',
+                title: 'برگر',
+                subtitle: 'آبدار با پنیر گودا',
+                emoji: '🍔',
+                img: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=300&q=80'
+            },
+            {
+                id: 'کباب کنجه',
+                title: 'کباب کنجه',
+                subtitle: 'آتیشی و زعفرونی',
+                emoji: '🍢',
+                img: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=300&q=80'
+            },
+            {
+                id: 'کافه و کیک',
+                title: 'کافه و کیک',
+                subtitle: 'قهوه گرم و کیک شکلاتی',
+                emoji: '🍰',
+                img: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=300&q=80'
+            },
+            {
+                id: 'ذرت',
+                title: 'ذرت',
+                subtitle: 'ذرت مکزیکی داغ و سس‌دار',
+                emoji: '🌽',
+                img: 'https://images.unsplash.com/photo-1551754655-cd27e38d2076?auto=format&fit=crop&w=300&q=80'
+            }
+        ];
+
+        function initFoodList() {
+            const container = document.getElementById('food-list');
+            container.innerHTML = '';
+
+            foodOptions.forEach(item => {
+                const card = document.createElement('button');
+                card.type = 'button';
+                card.className = 'w-full flex items-center justify-between p-2.5 rounded-2xl border-2 bg-white/95 border-rose-100 hover:border-rose-400 hover:bg-rose-50/70 transition-all cursor-pointer active:scale-[0.98]';
+
+                card.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <div class="w-16 h-16 rounded-xl overflow-hidden shadow-sm shrink-0 border border-rose-100 bg-rose-50 flex items-center justify-center relative">
+                            <img src="${item.img}" alt="${item.title}"
+                                class="w-full h-full object-cover"
+                                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                            <span class="hidden items-center justify-center w-full h-full text-3xl">${item.emoji}</span>
+                        </div>
+                        <div class="text-right">
+                            <div class="font-extrabold text-rose-900 text-base">${item.title}</div>
+                            <div class="text-xs text-rose-500/80 font-medium">${item.subtitle}</div>
+                        </div>
+                    </div>
+                    <div class="w-7 h-7 rounded-full flex items-center justify-center bg-rose-50 text-rose-500 text-sm shrink-0 ml-1">
+                        ${item.emoji}
+                    </div>
+                `;
+
+                card.addEventListener('click', () => {
+                    state.selectedFood = item.id;
+                    goToScreen(7);
+                });
+
+                container.appendChild(card);
+            });
+        }
+        initFoodList();
+
+        /* =========================================================
+           STAGE 7: RELATIONSHIP VIBE 😊🥰
+        ========================================================= */
+        const moodOptions = [
+            {
+                id: 'غریبه',
+                title: 'غریبه',
+                emoji: '😶',
+                dodges: true,
+                dodgeMsg: 'خجالت بکش مثل غریبه ها بریم؟🤨',
+                img: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=300&q=80'
+            },
+            {
+                id: 'دوستانه',
+                title: 'دوستانه',
+                emoji: '🤝',
+                dodges: true,
+                dodgeMsg: 'واقعا ک ☹️',
+                img: 'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=300&q=80'
+            },
+            {
+                id: 'خیلی صمیمی',
+                title: 'خیلی صمیمی',
+                emoji: '🥰',
+                dodges: false,
+                isBest: false,
+                img: 'https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=300&q=80'
+            },
+            {
+                id: 'عاشقانه',
+                title: 'عاشقانه',
+                emoji: '❤️‍🔥',
+                dodges: false,
+                isBest: true,
+                img: 'https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=300&q=80'
+            }
+        ];
+
+        function dodgeMoodCard(card, container, customMsg, e) {
+            if (e) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+
+            const msgEl = document.getElementById('mood-dodge-msg');
+            msgEl.textContent = customMsg;
+            msgEl.classList.remove('hidden', 'animate-pop');
+            void msgEl.offsetWidth;
+            msgEl.classList.add('animate-pop');
+            showToast(customMsg);
+
+            const contRect = container.getBoundingClientRect();
+            const cardW = Math.min(card.offsetWidth, contRect.width * 0.72);
+            const cardH = card.offsetHeight;
+
+            card.style.position = 'absolute';
+            card.style.width = `${cardW}px`;
+            card.style.zIndex = '35';
+
+            const maxLeft = Math.max(4, contRect.width - cardW - 4);
+            const maxTop = Math.max(4, contRect.height - cardH - 4);
+
+            const currentLeft = parseFloat(card.style.left) || 0;
+            const currentTop = parseFloat(card.style.top) || 0;
+            let randLeft, randTop, tries = 0;
+
+            do {
+                randLeft = Math.floor(Math.random() * maxLeft);
+                randTop = Math.floor(Math.random() * maxTop);
+                tries++;
+            } while (Math.hypot(randLeft - currentLeft, randTop - currentTop) < 55 && tries < 12);
+
+            card.style.left = `${randLeft}px`;
+            card.style.top = `${randTop}px`;
+        }
+
+        function initMoodList() {
+            const container = document.getElementById('mood-list');
+            container.innerHTML = '';
+
+            moodOptions.forEach(item => {
+                const card = document.createElement('button');
+                card.type = 'button';
+
+                if (item.isBest) {
+                    // Intensely bright red ("قرمز قرمز") with glowing red border & pulsing badge
+                    card.className = 'crimson-glow relative w-full flex items-center justify-between p-2.5 rounded-2xl border-2 border-red-200 bg-gradient-to-r from-red-600 via-red-600 to-rose-600 text-white hover:scale-[1.02] transition-all cursor-pointer select-none active:scale-[0.98]';
+                    card.innerHTML = `
+                        <div class="flex items-center gap-3">
+                            <div class="w-16 h-16 rounded-xl overflow-hidden shadow-md shrink-0 border-2 border-red-200/90 bg-red-800 flex items-center justify-center relative">
+                                <img src="${item.img}" alt="${item.title}"
+                                    class="w-full h-full object-cover"
+                                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                                <span class="hidden items-center justify-center w-full h-full text-3xl">${item.emoji}</span>
+                            </div>
+                            <div class="text-right">
+                                <div class="font-black text-white text-lg drop-shadow-sm flex items-center gap-1.5">
+                                    <span>${item.title}</span>
+                                    <span class="animate-pulse text-base">❤️</span>
+                                </div>
+                                <span class="inline-flex items-center gap-1 mt-1 px-2.5 py-0.5 rounded-full bg-red-900/90 border border-red-300/90 text-white text-[11px] font-extrabold shadow-sm animate-pulse">
+                                    بهترین گزینه ❤️‍🔥
+                                </span>
+                            </div>
+                        </div>
+                        <div class="w-8 h-8 rounded-full flex items-center justify-center bg-white/20 text-white text-base shrink-0 ml-1 animate-pulse">
+                            ❤️‍🔥
+                        </div>
+                    `;
+                } else {
+                    card.className = `w-full flex items-center justify-between p-2.5 rounded-2xl border-2 cursor-pointer select-none ${
+                        item.dodges
+                            ? 'dodge-card bg-white/95 border-rose-100'
+                            : 'bg-white/95 border-rose-200 hover:border-rose-400 hover:bg-rose-50/70 transition-all active:scale-[0.98]'
+                    }`;
+                    card.innerHTML = `
+                        <div class="flex items-center gap-3">
+                            <div class="w-16 h-16 rounded-xl overflow-hidden shadow-sm shrink-0 border border-rose-100 bg-rose-50 flex items-center justify-center relative">
+                                <img src="${item.img}" alt="${item.title}"
+                                    class="w-full h-full object-cover"
+                                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                                <span class="hidden items-center justify-center w-full h-full text-3xl">${item.emoji}</span>
+                            </div>
+                            <div class="text-right">
+                                <div class="font-extrabold text-rose-950 text-base">${item.title}</div>
+                            </div>
+                        </div>
+                        <div class="w-7 h-7 rounded-full flex items-center justify-center bg-rose-50 text-rose-500 text-sm shrink-0 ml-1">
+                            ${item.emoji}
+                        </div>
+                    `;
+                }
+
+                if (item.dodges) {
+                    const runAway = (e) => dodgeMoodCard(card, container, item.dodgeMsg, e);
+                    card.addEventListener('mouseenter', runAway);
+                    card.addEventListener('touchstart', runAway, { passive: false });
+                    card.addEventListener('click', runAway);
+                } else {
+                    card.addEventListener('click', () => {
+                        state.selectedVibe = item.id;
+                        finishAndShowSummary();
+                    });
+                }
+
+                container.appendChild(card);
+            });
+        }
+        initMoodList();
+
+        /* =========================================================
+           STAGE 8: SAVE TO CLOUD + NETLIFY FORMS & SHOW SUMMARY
+        ========================================================= */
+        async function submitToNetlifyForms(record) {
+            try {
+                const body = new URLSearchParams({
+                    'form-name': 'date-responses',
+                    name: record.name,
+                    instagram: '@' + record.instagram,
+                    date: record.date,
+                    time: record.time,
+                    location: record.location,
+                    food: record.food,
+                    vibe: record.vibe,
+                    submittedAt: formatPersianTimestamp(record.timestamp)
+                });
+                await fetch('/', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: body.toString()
+                });
+            } catch {
+                // Silent fallback when not hosted on Netlify
+            }
+        }
+
+        async function saveSubmissionEverywhere(record) {
+            // 1. In-memory fallback for current session
+            memorySubmissions.unshift({ docId: 'mem-' + Date.now(), ...record });
+
+            // 2. Firebase Firestore (multi-user central database)
+            if (cloudReady && currentUser && db) {
+                try {
+                    await addDoc(getPublicCollectionRef(), record);
+                } catch (err) {
+                    console.warn('Firestore save error:', err);
+                }
+            }
+
+            // 3. Automatic hidden Netlify Forms POST
+            submitToNetlifyForms(record);
+        }
+
+        function finishAndShowSummary() {
+            const record = {
+                name: state.userName,
+                instagram: state.instagram,
+                date: state.selectedDateText,
+                time: state.selectedTime,
+                location: state.selectedLocation,
+                food: state.selectedFood,
+                vibe: state.selectedVibe,
+                timestamp: Date.now()
+            };
+
+            saveSubmissionEverywhere(record);
+
+            const summaryBox = document.getElementById('final-summary-box');
+            const avatarMiniHtml = state.instagramAvatar
+                ? `<img src="${state.instagramAvatar}" alt="پروفایل" class="w-6 h-6 rounded-full object-cover border border-rose-300" onerror="this.style.display='none'" />`
+                : '';
+
+            summaryBox.innerHTML = `
+                <div class="flex items-center justify-between py-1 border-b border-rose-100/80 gap-2">
+                    <span class="text-rose-500 font-semibold shrink-0">👤 نام:</span>
+                    <span class="font-extrabold text-rose-900 text-left">${record.name}</span>
+                </div>
+                <div class="flex items-center justify-between py-1 border-b border-rose-100/80 gap-2">
+                    <span class="text-rose-500 font-semibold shrink-0">📱 اینستاگرام:</span>
+                    <span class="inline-flex items-center gap-1.5 font-extrabold text-rose-900">
+                        <a href="https://instagram.com/${encodeURIComponent(record.instagram)}" target="_blank" rel="noopener noreferrer"
+                            dir="ltr" class="text-pink-600 underline hover:text-pink-800 transition-colors">
+                            @${record.instagram} 🔗
+                        </a>
+                        ${avatarMiniHtml}
+                    </span>
+                </div>
+                <div class="flex items-center justify-between py-1 border-b border-rose-100/80 gap-2">
+                    <span class="text-rose-500 font-semibold shrink-0">📅 تاریخ:</span>
+                    <span class="font-extrabold text-rose-900 text-left">${record.date}</span>
+                </div>
+                <div class="flex items-center justify-between py-1 border-b border-rose-100/80 gap-2">
+                    <span class="text-rose-500 font-semibold shrink-0">⏰ ساعت:</span>
+                    <span class="font-extrabold text-rose-900 text-left">${record.time}</span>
+                </div>
+                <div class="flex items-center justify-between py-1 border-b border-rose-100/80 gap-2">
+                    <span class="text-rose-500 font-semibold shrink-0">📍 مکان:</span>
+                    <span class="font-extrabold text-rose-900 text-left">${record.location}</span>
+                </div>
+                <div class="flex items-center justify-between py-1 border-b border-rose-100/80 gap-2">
+                    <span class="text-rose-500 font-semibold shrink-0">🍽️ غذا:</span>
+                    <span class="font-extrabold text-rose-900 text-left">${record.food}</span>
+                </div>
+                <div class="flex items-center justify-between py-1 gap-2">
+                    <span class="text-rose-500 font-semibold shrink-0">🥰 حس و حال قرار:</span>
+                    <span class="font-extrabold text-rose-900 text-left">${record.vibe}</span>
+                </div>
+            `;
+
+            goToScreen(8);
+            launchCelebration(95);
+            setTimeout(() => launchCelebration(55), 450);
+        }
+
+        /* =========================================================
+           SECRET ADMIN PANEL (PASSWORD: 1380aa)
+        ========================================================= */
+        const adminLockBtn = document.getElementById('admin-lock-btn');
+        const passwordModal = document.getElementById('password-modal');
+        const adminPassInput = document.getElementById('admin-pass-input');
+        const passErrorMsg = document.getElementById('pass-error-msg');
+        const submitPassBtn = document.getElementById('submit-pass-btn');
+        const cancelPassBtn = document.getElementById('cancel-pass-btn');
+
+        const adminModal = document.getElementById('admin-modal');
+        const closeAdminBtn = document.getElementById('close-admin-btn');
+        const adminList = document.getElementById('admin-submissions-list');
+        const adminTotalCount = document.getElementById('admin-total-count');
+
+        function openPasswordModal() {
+            adminPassInput.value = '';
+            passErrorMsg.classList.add('hidden');
+            passwordModal.classList.remove('hidden');
+            passwordModal.classList.add('flex');
+            setTimeout(() => adminPassInput.focus(), 100);
+        }
+
+        function closePasswordModal() {
+            passwordModal.classList.add('hidden');
+            passwordModal.classList.remove('flex');
+        }
+
+        function getActiveSubmissions() {
+            return cloudReady ? cloudSubmissions : memorySubmissions;
+        }
+
+        function renderAdminDashboard() {
+            const items = getActiveSubmissions();
+            adminTotalCount.textContent = toPersianNum(items.length);
+
+            if (!items.length) {
+                adminList.innerHTML = `
+                    <div class="text-center py-10 text-sm text-gray-400 font-medium">
+                        هنوز هیچ انتخابی ثبت نشده 💌
+                    </div>
+                `;
+                return;
+            }
+
+            adminList.innerHTML = items.map(item => `
+                <div class="p-3.5 rounded-2xl bg-rose-50/75 border border-rose-100 space-y-1.5 text-sm">
+                    <div class="flex items-center justify-between text-[11px] text-rose-400 font-medium pb-1.5 border-b border-rose-100/80">
+                        <span>🕒 ${formatPersianTimestamp(item.timestamp)}</span>
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" data-copy-id="${item.docId}"
+                                class="copy-entry-btn px-2 py-0.5 rounded-lg bg-white hover:bg-rose-100 text-rose-600 border border-rose-200 font-bold transition cursor-pointer">
+                                کپی 📋
+                            </button>
+                            <button type="button" data-delete-id="${item.docId}"
+                                class="delete-entry-btn px-2 py-0.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-500 font-bold transition cursor-pointer">
+                                حذف ✕
+                            </button>
+                        </div>
+                    </div>
+                    <div class="font-bold text-rose-900">👤 نام: ${item.name || '—'}</div>
+                    <div class="font-bold text-rose-900">
+                        📱 اینستاگرام:
+                        <a href="https://instagram.com/${encodeURIComponent(item.instagram || '')}" target="_blank" rel="noopener noreferrer"
+                            dir="ltr" class="inline-block text-pink-600 underline hover:text-pink-800">
+                            @${item.instagram || '—'}
+                        </a>
+                    </div>
+                    <div class="font-bold text-rose-900">📅 تاریخ و ساعت: ${item.date || '—'} (${item.time || '—'})</div>
+                    <div class="font-bold text-rose-900">📍 مکان: ${item.location || '—'}</div>
+                    <div class="font-bold text-rose-900">🍽️ غذا: ${item.food || '—'}</div>
+                    <div class="font-bold text-rose-900">🥰 حس و حال قرار: ${item.vibe || '—'}</div>
+                </div>
+            `).join('');
+
+            adminList.querySelectorAll('.copy-entry-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const id = btn.getAttribute('data-copy-id');
+                    const entry = getActiveSubmissions().find(x => x.docId === id);
+                    if (!entry) return;
+                    const summaryText = `نام: ${entry.name}\nاینستاگرام: @${entry.instagram}\nتاریخ و ساعت: ${entry.date} - ${entry.time}\nمکان: ${entry.location}\nغذا: ${entry.food}\nحس و حال قرار: ${entry.vibe}`;
+                    copyTextFallback(summaryText);
+                });
+            });
+
+            adminList.querySelectorAll('.delete-entry-btn').forEach(btn => {
+                btn.addEventListener('click', async () => {
+                    const id = btn.getAttribute('data-delete-id');
+                    if (cloudReady && currentUser && db && !id.startsWith('mem-')) {
+                        try {
+                            await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'date_invitations', id));
+                            showToast('رکورد حذف شد 🗑️');
+                        } catch (err) {
+                            console.warn('Delete error:', err);
+                        }
+                    } else {
+                        memorySubmissions = memorySubmissions.filter(x => x.docId !== id);
+                        renderAdminDashboard();
+                        showToast('رکورد حذف شد 🗑️');
+                    }
+                });
+            });
+        }
+
+        function verifyAdminPassword() {
+            const entered = toEnglishDigits(adminPassInput.value.trim()).toLowerCase();
+            if (entered === ADMIN_PASS) {
+                closePasswordModal();
+                renderAdminDashboard();
+                adminModal.classList.remove('hidden');
+                adminModal.classList.add('flex');
+            } else {
+                passErrorMsg.classList.remove('hidden');
+                adminPassInput.classList.remove('animate-shake');
+                void adminPassInput.offsetWidth;
+                adminPassInput.classList.add('animate-shake');
+                adminPassInput.value = '';
+                adminPassInput.focus();
+            }
+        }
+
+        adminLockBtn.addEventListener('click', openPasswordModal);
+        cancelPassBtn.addEventListener('click', closePasswordModal);
+        submitPassBtn.addEventListener('click', verifyAdminPassword);
+        adminPassInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') verifyAdminPassword();
+            else passErrorMsg.classList.add('hidden');
+        });
+
+        closeAdminBtn.addEventListener('click', () => {
+            adminModal.classList.add('hidden');
+            adminModal.classList.remove('flex');
+        });
+
+        passwordModal.addEventListener('click', (e) => {
+            if (e.target === passwordModal) closePasswordModal();
+        });
+
+        adminModal.addEventListener('click', (e) => {
+            if (e.target === adminModal) {
+                adminModal.classList.add('hidden');
+                adminModal.classList.remove('flex');
+            }
+        });
+
+        /* =========================================================
+           INIT ON WINDOW LOAD
+        ========================================================= */
+        window.onload = function () {
+            initBackgroundHearts();
+            initCloudStorage();
+        };
+    </script>
+</body>
+</html>
+```
